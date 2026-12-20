@@ -14,20 +14,20 @@ Tech Stack
 Repository Structure
 Ecommerce_Data_Quality_Analytics/
 ├── data/
-│   ├── cleaned/                  # Cleaned & validated CSVs exported from Colab
-│   └── powerbi_views/            # BI-ready MySQL view exports for Power BI
+│   ├── cleaned/                  
+│   └── powerbi_views/            
 ├── outputs/
-│   └── sql_reports/              # 9 exported business analysis CSV reports
+│   └── sql_reports/              
 ├── sql/
-│   ├── 01_create_schema.sql      # MySQL DDL: tables, PKs, FKs, and indexes
-│   ├── 02_create_views.sql       # Star Schema views (vw_fact_*, vw_dim_*)
-│   └── 03_business_analysis.sql  # 9 analytical SQL queries (CTEs & window functions)
+│   ├── 01_create_schema.sql      
+│   ├── 02_create_views.sql       
+│   └── 03_business_analysis.sql  
 ├── src/
-│   ├── setup_mysql.py            # Creates DB, loads cleaned CSVs, builds views
-│   ├── create_views.py           # Standalone script to refresh SQL views
-│   ├── run_sql_analysis.py       # Executes 03_business_analysis.sql & exports CSVs
-│   └── export_views_for_powerbi.py # Exports MySQL views for Power BI Import
-├── powerbi/                      # Power BI project, queries, theme and DAX checks
+│   ├── setup_mysql.py            
+│   ├── create_views.py          
+│   ├── run_sql_analysis.py       
+│   └── export_views_for_powerbi.py 
+├── powerbi/                      
 └── README.md
 Phase-by-Phase Execution (Phases 1–9)
 Phase 1: Dataset Exploration & Understanding
