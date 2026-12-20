@@ -1,0 +1,43 @@
+table data_quality_audit_log
+	lineageTag: 6ba9a159-7d01-42c7-b687-07d6fa1c825b
+
+	column audit_id
+		dataType: int64
+		lineageTag: 10df82c7-d360-44f5-be6a-8a62879dc1e9
+		summarizeBy: none
+		sourceColumn: audit_id
+
+	column Issue
+		dataType: string
+		lineageTag: ec48e602-903d-40fe-8d18-c3ba18703f50
+		summarizeBy: none
+		sourceColumn: Issue
+
+	column Table
+		dataType: string
+		lineageTag: 1a31a7eb-eacc-4786-bed2-2002e369d787
+		summarizeBy: none
+		sourceColumn: Table
+
+	column Affected_Rows
+		dataType: int64
+		lineageTag: c9553311-cf91-4cc8-897b-df519b764d00
+		summarizeBy: none
+		sourceColumn: Affected_Rows
+
+	column Details
+		dataType: string
+		lineageTag: 86c74d5e-f4ea-494a-9938-9b9bfc396802
+		summarizeBy: none
+		sourceColumn: Details
+
+	partition data_quality_audit_log = m
+		mode: import
+		source =
+				let
+				 Raw = Csv.Document(File.Contents("C:\Users\user\Ecommerce_Data_Quality_Analytics\data\powerbi_views\data_quality_audit_log.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				 Headers = Table.PromoteHeaders(Raw, [PromoteAllScalars=true]),
+				 Clean = Table.ReplaceValue(Headers,"",null,Replacer.ReplaceValue,Table.ColumnNames(Headers)),
+				 Typed = Table.TransformColumnTypes(Clean, {{"audit_id", Int64.Type}, {"Issue", type text}, {"Table", type text}, {"Affected_Rows", Int64.Type}, {"Details", type text}}, "en-US")
+				in Typed
+

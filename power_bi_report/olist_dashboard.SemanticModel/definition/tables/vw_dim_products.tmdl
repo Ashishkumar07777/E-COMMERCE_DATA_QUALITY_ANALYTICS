@@ -1,0 +1,74 @@
+table vw_dim_products
+	lineageTag: 8e66d4c2-2bca-4cea-82a6-c04ebb533f2f
+
+	column product_id
+		dataType: string
+		isHidden
+		lineageTag: c82483e1-e7d4-48b1-9d99-ffcd94f7b5f4
+		summarizeBy: none
+		sourceColumn: product_id
+
+	column category_english
+		dataType: string
+		lineageTag: ffda03e1-3b9f-49cb-baa8-8cec263ecd49
+		summarizeBy: none
+		sourceColumn: category_english
+
+	column category_portuguese
+		dataType: string
+		lineageTag: 0d58e61a-cb28-44e7-af45-a8ca298db84a
+		summarizeBy: none
+		sourceColumn: category_portuguese
+
+	column product_name_length
+		dataType: int64
+		lineageTag: ccc2afd7-e004-4066-b47a-d098c8059037
+		summarizeBy: none
+		sourceColumn: product_name_length
+
+	column product_description_length
+		dataType: int64
+		lineageTag: 5784f0c8-2ecd-40d3-82cf-4d32a5055f12
+		summarizeBy: none
+		sourceColumn: product_description_length
+
+	column product_photos_qty
+		dataType: int64
+		lineageTag: b80fafe2-b2f5-4e3c-a644-83bc2311fe04
+		summarizeBy: none
+		sourceColumn: product_photos_qty
+
+	column product_weight_g
+		dataType: double
+		lineageTag: 1ce0c241-9b1c-4a44-9c8b-0b45a28aee6b
+		summarizeBy: none
+		sourceColumn: product_weight_g
+
+	column product_length_cm
+		dataType: double
+		lineageTag: 0e668294-5896-4b17-9d06-7a09cb6c36f7
+		summarizeBy: none
+		sourceColumn: product_length_cm
+
+	column product_height_cm
+		dataType: double
+		lineageTag: 134a767d-e2cc-4532-a71b-ebf9b64ba20b
+		summarizeBy: none
+		sourceColumn: product_height_cm
+
+	column product_width_cm
+		dataType: double
+		lineageTag: a5b9b49d-b41e-4582-befe-f236d107693b
+		summarizeBy: none
+		sourceColumn: product_width_cm
+
+	partition vw_dim_products = m
+		mode: import
+		source =
+				let
+				 Raw = Csv.Document(File.Contents("C:\Users\user\Ecommerce_Data_Quality_Analytics\data\powerbi_views\vw_dim_products.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				 Headers = Table.PromoteHeaders(Raw, [PromoteAllScalars=true]),
+				 Clean = Table.ReplaceValue(Headers,"",null,Replacer.ReplaceValue,Table.ColumnNames(Headers)),
+				 Typed = Table.TransformColumnTypes(Clean, {{"product_id", type text}, {"category_english", type text}, {"category_portuguese", type text}, {"product_name_length", Int64.Type}, {"product_description_length", Int64.Type}, {"product_photos_qty", Int64.Type}, {"product_weight_g", type number}, {"product_length_cm", type number}, {"product_height_cm", type number}, {"product_width_cm", type number}}, "en-US")
+				in Typed
+

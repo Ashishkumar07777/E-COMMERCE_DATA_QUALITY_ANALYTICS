@@ -1,0 +1,62 @@
+table dim_date
+	lineageTag: b69393a2-44e8-4a52-af50-6a26f45f1623
+	dataCategory: Time
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: yyyy-MM-dd
+		lineageTag: 62320b52-a476-4a50-89cb-1e30bacca293
+		summarizeBy: none
+		sourceColumn: [Date]
+
+	column Year
+		dataType: int64
+		lineageTag: 80b23709-76f2-462b-bf8c-4cb3a7e65437
+		summarizeBy: none
+		sourceColumn: [Year]
+
+	column 'Month No'
+		dataType: int64
+		lineageTag: 6cc6e944-40a2-4d6f-86da-16d033616b04
+		summarizeBy: none
+		sourceColumn: [Month No]
+
+	column Month
+		dataType: string
+		lineageTag: 3f5ecacc-4b29-4d82-96f1-a9984034a03c
+		summarizeBy: none
+		sourceColumn: [Month]
+		sortByColumn: 'Month No'
+
+	column 'Year Month'
+		dataType: string
+		lineageTag: 69462732-1a0b-4417-b5c9-ce8a6aaf0715
+		summarizeBy: none
+		sourceColumn: [Year Month]
+		sortByColumn: 'Month Key'
+
+	column 'Month Key'
+		dataType: int64
+		lineageTag: 5472a484-678a-4b31-a985-65ea3747895c
+		summarizeBy: none
+		sourceColumn: [Month Key]
+
+	column Period
+		dataType: string
+		lineageTag: 924811aa-617c-4759-bb8f-e3b1659269ee
+		summarizeBy: none
+		sourceColumn: [Period]
+
+	partition dim_date = calculated
+		mode: import
+		source =
+				ADDCOLUMNS(
+				 CALENDAR(DATE(2016,9,1), DATE(2018,10,31)),
+				 "Year", YEAR([Date]), "Month No", MONTH([Date]),
+				 "Month", FORMAT([Date],"MMM","en-US"),
+				 "Year Month", FORMAT([Date],"yyyy-MM"),
+				 "Month Key", YEAR([Date])*100+MONTH([Date]),
+				 "Period", SWITCH(FORMAT([Date],"yyyy-MM"), "2017-11","Black Friday", "2016-09","Partial", "2016-10","Partial", "2018-09","Partial", "2018-10","Partial", "Standard")
+				)
+

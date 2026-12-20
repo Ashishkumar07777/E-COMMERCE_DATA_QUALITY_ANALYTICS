@@ -1,0 +1,232 @@
+table vw_fact_orders
+	lineageTag: 308721bb-e002-4f9d-a40f-7c54f80a63cb
+
+	column order_id
+		dataType: string
+		isHidden
+		lineageTag: ca5a9c47-12cb-46ba-a6eb-e63b868cd28a
+		summarizeBy: none
+		sourceColumn: order_id
+
+	column customer_id
+		dataType: string
+		isHidden
+		lineageTag: c2d33b43-5118-4161-8983-e4efa6390a0e
+		summarizeBy: none
+		sourceColumn: customer_id
+
+	column order_status
+		dataType: string
+		lineageTag: 110c273b-becf-415d-a383-bea185f27cfe
+		summarizeBy: none
+		sourceColumn: order_status
+
+	column order_purchase_timestamp
+		dataType: dateTime
+		formatString: yyyy-MM-dd HH:mm:ss
+		lineageTag: a3e4ea6a-19b6-42fa-8159-97c72f70b781
+		summarizeBy: none
+		sourceColumn: order_purchase_timestamp
+
+		variation Variation
+			isDefault
+			relationship: 55b6bfae-cd7b-4cad-b7e4-30425a7e84e5
+			defaultHierarchy: LocalDateTable_041b50cb-2f37-407f-9182-d95ff3f4c135.'Date Hierarchy'
+
+	column order_purchase_date
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: 8a5d45eb-11b5-45be-b4c0-302bc04ea7c4
+		summarizeBy: none
+		sourceColumn: order_purchase_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column order_month
+		dataType: string
+		isHidden
+		lineageTag: 3fd2157e-6f95-4c60-9850-f564f69a1306
+		summarizeBy: none
+		sourceColumn: order_month
+
+	column order_approved_at
+		dataType: dateTime
+		formatString: yyyy-MM-dd HH:mm:ss
+		lineageTag: 1aafbd17-f171-4aa2-82f6-0fd76f91a109
+		summarizeBy: none
+		sourceColumn: order_approved_at
+
+		variation Variation
+			isDefault
+			relationship: 2e861150-93d5-441e-8e4c-07f99ba74fa5
+			defaultHierarchy: LocalDateTable_ec5a2e9c-a7b0-411b-8eee-74eab38440e3.'Date Hierarchy'
+
+	column order_delivered_carrier_date
+		dataType: dateTime
+		formatString: yyyy-MM-dd HH:mm:ss
+		lineageTag: 1b75bfef-602c-4ea8-8925-56071025ddb7
+		summarizeBy: none
+		sourceColumn: order_delivered_carrier_date
+
+		variation Variation
+			isDefault
+			relationship: df98203a-7b5b-4330-a8a1-0cae1d0d4352
+			defaultHierarchy: LocalDateTable_1affb0bd-26fd-421d-a962-63c473dfa503.'Date Hierarchy'
+
+	column order_delivered_customer_date
+		dataType: dateTime
+		formatString: yyyy-MM-dd HH:mm:ss
+		lineageTag: 8bcb529d-0560-4bbd-8c1b-edb22b6dc98e
+		summarizeBy: none
+		sourceColumn: order_delivered_customer_date
+
+		variation Variation
+			isDefault
+			relationship: 31c20e70-89d2-481d-8322-1fe340e4c720
+			defaultHierarchy: LocalDateTable_b84dfebc-e69e-4fcd-ae7c-d2c8276e8f32.'Date Hierarchy'
+
+	column order_estimated_delivery_date
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: 8a2349cd-d219-4b27-8921-a55dca1f421b
+		summarizeBy: none
+		sourceColumn: order_estimated_delivery_date
+
+		variation Variation
+			isDefault
+			relationship: 654f4200-6be9-499b-ad0b-751e51663b83
+			defaultHierarchy: LocalDateTable_4e13528b-e4ab-4807-947a-be5ca6fdaf63.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column actual_delivery_days
+		dataType: double
+		lineageTag: 9ac1d726-6bbb-4dd0-a17e-097483ca0feb
+		summarizeBy: sum
+		sourceColumn: actual_delivery_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column delivery_delay_days
+		dataType: double
+		lineageTag: 91978e0b-2b37-4b59-ae93-64a388bd4a7b
+		summarizeBy: sum
+		sourceColumn: delivery_delay_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_late_delivery
+		dataType: int64
+		lineageTag: 7e922d38-4eee-4764-9c57-15bf12055cfb
+		summarizeBy: sum
+		sourceColumn: is_late_delivery
+
+		annotation SummarizationSetBy = Automatic
+
+	column expected_total
+		dataType: decimal
+		lineageTag: df3df160-b292-4e40-81aa-0bc3ba20e01c
+		summarizeBy: sum
+		sourceColumn: expected_total
+
+		annotation SummarizationSetBy = Automatic
+
+	column paid_total
+		dataType: decimal
+		lineageTag: bf686b18-d48a-40af-acb1-df68d290dfd1
+		summarizeBy: sum
+		sourceColumn: paid_total
+
+		annotation SummarizationSetBy = Automatic
+
+	column variance
+		dataType: decimal
+		lineageTag: 68d89f5e-b99b-4d23-a111-05569e3bb971
+		summarizeBy: sum
+		sourceColumn: variance
+
+		annotation SummarizationSetBy = Automatic
+
+	column flag_missing_delivery_date
+		dataType: dateTime
+		formatString: yyyy-MM-dd HH:mm:ss
+		lineageTag: 5f18a7dc-3c1e-4a41-8791-817801554fc5
+		summarizeBy: none
+		sourceColumn: flag_missing_delivery_date
+
+		variation Variation
+			isDefault
+			relationship: 361ca43d-f5d9-4883-a360-ef43d17efe99
+			defaultHierarchy: LocalDateTable_bc8c860d-bfa8-4367-b1fb-b01448c566bf.'Date Hierarchy'
+
+	column flag_invalid_chronology
+		dataType: int64
+		lineageTag: 5ea54c98-b203-46fe-af15-97e6e6c1431c
+		summarizeBy: sum
+		sourceColumn: flag_invalid_chronology
+
+		annotation SummarizationSetBy = Automatic
+
+	column flag_payment_mismatch
+		dataType: int64
+		lineageTag: 2f0eaabc-d6a8-4db1-bdf9-5ed577fad547
+		summarizeBy: sum
+		sourceColumn: flag_payment_mismatch
+
+		annotation SummarizationSetBy = Automatic
+
+	column flag_incomplete_month
+		dataType: int64
+		lineageTag: 2175075b-85f4-4284-abc1-f681eaeb7afb
+		summarizeBy: sum
+		sourceColumn: flag_incomplete_month
+
+		annotation SummarizationSetBy = Automatic
+
+	column review_score
+		dataType: int64
+		lineageTag: 618ddad7-162c-4e13-bf20-6e4af87d2f54
+		summarizeBy: sum
+		sourceColumn: review_score
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_one_star_review
+		dataType: int64
+		lineageTag: 773b544d-9369-4317-834b-71d865c7704b
+		summarizeBy: sum
+		sourceColumn: is_one_star_review
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Calendar Delay' = IF([order_status]="delivered" && [flag_missing_delivery_date]=0 && NOT ISBLANK([order_delivered_customer_date]) && NOT ISBLANK([order_estimated_delivery_date]), INT([order_delivered_customer_date])-INT([order_estimated_delivery_date]))
+		dataType: int64
+		lineageTag: d5ba2020-d088-4d76-891c-26364f87b06f
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Bucket Sort' = VAR d = [Calendar Delay] RETURN SWITCH(TRUE(),ISBLANK(d),BLANK(),d<0,1,d=0,2,d<=5,3,d<=15,4,5)
+		dataType: int64
+		isHidden
+		lineageTag: b3d76e85-0d0b-4c56-b77f-b0f079711869
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Delivery Bucket' = SWITCH([Bucket Sort],1,"Early",2,"On Time",3,"Slightly Late (1-5d)",4,"Late (6-15d)",5,"Severely Late (16d+)")
+		dataType: string
+		lineageTag: 4d30f3b5-6326-4124-9301-c424b05a084d
+		summarizeBy: none
+		sortByColumn: 'Bucket Sort'
+
+	partition vw_fact_orders = m
+		mode: import
+		source =
+				let
+				 Raw = Csv.Document(File.Contents("C:\Users\user\Ecommerce_Data_Quality_Analytics\data\powerbi_views\vw_fact_orders.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				 Headers = Table.PromoteHeaders(Raw, [PromoteAllScalars=true]),
+				 Clean = Table.ReplaceValue(Headers,"",null,Replacer.ReplaceValue,Table.ColumnNames(Headers)),
+				 Typed = Table.TransformColumnTypes(Clean, {{"order_id", type text}, {"customer_id", type text}, {"order_status", type text}, {"order_purchase_timestamp", type datetime}, {"order_purchase_date", type date}, {"order_month", type text}, {"order_approved_at", type datetime}, {"order_delivered_carrier_date", type datetime}, {"order_delivered_customer_date", type datetime}, {"order_estimated_delivery_date", type date}, {"actual_delivery_days", type number}, {"delivery_delay_days", type number}, {"is_late_delivery", Int64.Type}, {"expected_total", Currency.Type}, {"paid_total", Currency.Type}, {"variance", Currency.Type}, {"flag_missing_delivery_date", type datetime}, {"flag_invalid_chronology", Int64.Type}, {"flag_payment_mismatch", Int64.Type}, {"flag_incomplete_month", Int64.Type}, {"review_score", Int64.Type}, {"is_one_star_review", Int64.Type}}, "en-US")
+				in Typed
+

@@ -1,0 +1,238 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "00000000000000000028",
+  "position": {
+    "x": 496,
+    "y": 176,
+    "z": 8000,
+    "height": 624,
+    "width": 928,
+    "tabOrder": 8000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "data_quality_audit_log"
+                    }
+                  },
+                  "Property": "audit_id"
+                }
+              },
+              "queryRef": "data_quality_audit_log.audit_id",
+              "nativeQueryRef": "audit_id"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "data_quality_audit_log"
+                    }
+                  },
+                  "Property": "Issue"
+                }
+              },
+              "queryRef": "data_quality_audit_log.Issue",
+              "nativeQueryRef": "Issue"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "data_quality_audit_log"
+                    }
+                  },
+                  "Property": "Table"
+                }
+              },
+              "queryRef": "data_quality_audit_log.Table",
+              "nativeQueryRef": "Table"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "data_quality_audit_log"
+                    }
+                  },
+                  "Property": "Affected_Rows"
+                }
+              },
+              "queryRef": "data_quality_audit_log.Affected_Rows",
+              "nativeQueryRef": "Affected_Rows"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "data_quality_audit_log"
+                    }
+                  },
+                  "Property": "Details"
+                }
+              },
+              "queryRef": "data_quality_audit_log.Details",
+              "nativeQueryRef": "Details"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Pre-cleaning audit   /   static, independent of slicers'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#193652'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "73c375a74dae0d7c3636",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "data_quality_audit_log"
+              }
+            },
+            "Property": "audit_id"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "4a448a3831eec2c0c645",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "data_quality_audit_log"
+              }
+            },
+            "Property": "Issue"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "8b464801a968abdc3ea3",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "data_quality_audit_log"
+              }
+            },
+            "Property": "Table"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "93539303c6b67799a0e8",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "data_quality_audit_log"
+              }
+            },
+            "Property": "Affected_Rows"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "4a57e1da340d0eb77463",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "data_quality_audit_log"
+              }
+            },
+            "Property": "Details"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
+  }
+}

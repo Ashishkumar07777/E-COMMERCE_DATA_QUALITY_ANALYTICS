@@ -1,0 +1,49 @@
+table vw_dim_sellers
+	lineageTag: 2abc3803-1d5f-4f53-9ce6-2ceb569581df
+
+	column seller_id
+		dataType: string
+		lineageTag: 3b7dbbf0-72a3-48c3-bbf2-2f7e9f65c1d6
+		summarizeBy: none
+		sourceColumn: seller_id
+
+	column seller_zip_code_prefix
+		dataType: string
+		lineageTag: a0c6cbab-613e-4e77-9fc7-2179c2f12c6e
+		summarizeBy: none
+		sourceColumn: seller_zip_code_prefix
+
+	column seller_city
+		dataType: string
+		lineageTag: 61519d3c-24ec-4ada-aa9c-711f8fd84205
+		summarizeBy: none
+		sourceColumn: seller_city
+
+	column seller_state
+		dataType: string
+		lineageTag: 5c7ad25f-87bd-4ee7-a85c-5de05d314878
+		summarizeBy: none
+		sourceColumn: seller_state
+
+	column geolocation_lat
+		dataType: double
+		lineageTag: 69b08e1c-986c-4fe5-952b-04881c854888
+		summarizeBy: none
+		sourceColumn: geolocation_lat
+
+	column geolocation_lng
+		dataType: double
+		lineageTag: e18cbf60-bbd8-47cc-ae8a-9a8042ff4f53
+		summarizeBy: none
+		sourceColumn: geolocation_lng
+
+	partition vw_dim_sellers = m
+		mode: import
+		source =
+				let
+				 Raw = Csv.Document(File.Contents("C:\Users\user\Ecommerce_Data_Quality_Analytics\data\powerbi_views\vw_dim_sellers.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				 Headers = Table.PromoteHeaders(Raw, [PromoteAllScalars=true]),
+				 Clean = Table.ReplaceValue(Headers,"",null,Replacer.ReplaceValue,Table.ColumnNames(Headers)),
+				 Typed = Table.TransformColumnTypes(Clean, {{"seller_id", type text}, {"seller_zip_code_prefix", type text}, {"seller_city", type text}, {"seller_state", type text}, {"geolocation_lat", type number}, {"geolocation_lng", type number}}, "en-US")
+				in Typed
+

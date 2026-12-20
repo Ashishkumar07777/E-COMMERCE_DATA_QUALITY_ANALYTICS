@@ -1,0 +1,37 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+/// Errors in queries that were loaded on 12/20/2026 12:18:15 PM.
+queryGroup 'Query Errors - 12/20/2026 12:18:15 PM'
+
+	annotation PBI_QueryGroupOrder = 0
+
+annotation PBI_QueryOrder = ["data_quality_audit_log","vw_dim_customers","vw_dim_products","vw_dim_sellers","vw_fact_orders","vw_fact_order_items","vw_fact_payments","_Measures","Errors in vw_fact_orders"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table data_quality_audit_log
+ref table vw_dim_customers
+ref table vw_dim_products
+ref table vw_dim_sellers
+ref table vw_fact_orders
+ref table vw_fact_order_items
+ref table vw_fact_payments
+ref table dim_date
+ref table _Measures
+ref table DateTableTemplate_1e716038-bdd5-4b86-ac7b-6e6bb326252d
+ref table LocalDateTable_041b50cb-2f37-407f-9182-d95ff3f4c135
+ref table LocalDateTable_ec5a2e9c-a7b0-411b-8eee-74eab38440e3
+ref table LocalDateTable_1affb0bd-26fd-421d-a962-63c473dfa503
+ref table LocalDateTable_b84dfebc-e69e-4fcd-ae7c-d2c8276e8f32
+ref table LocalDateTable_4e13528b-e4ab-4807-947a-be5ca6fdaf63
+ref table LocalDateTable_bc8c860d-bfa8-4367-b1fb-b01448c566bf
+ref table LocalDateTable_cb9d2002-bda8-4dbe-b6b0-4acbad2edee6
+

@@ -1,0 +1,87 @@
+table vw_fact_order_items
+	lineageTag: 995d0062-ec39-454a-b8cf-b5b9c2da6478
+
+	column order_id
+		dataType: string
+		isHidden
+		lineageTag: 0ebe7c8a-65d9-42ce-a849-8ab740ba46d3
+		summarizeBy: none
+		sourceColumn: order_id
+
+	column order_item_id
+		dataType: int64
+		isHidden
+		lineageTag: 730de5c5-3897-4615-b3ab-7e6ca089ade5
+		summarizeBy: sum
+		sourceColumn: order_item_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_id
+		dataType: string
+		isHidden
+		lineageTag: 602deaf8-a3f1-4e4b-9d6f-d058623bb2bd
+		summarizeBy: none
+		sourceColumn: product_id
+
+	column seller_id
+		dataType: string
+		isHidden
+		lineageTag: 829f1f99-2fc8-40a5-b23a-1290f42bdb69
+		summarizeBy: none
+		sourceColumn: seller_id
+
+	column shipping_limit_date
+		dataType: dateTime
+		formatString: yyyy-MM-dd HH:mm:ss
+		lineageTag: 35f5902e-7bbb-4337-ac5b-afd869500db6
+		summarizeBy: none
+		sourceColumn: shipping_limit_date
+
+		variation Variation
+			isDefault
+			relationship: b7549487-a5a9-4250-bd24-40f40e1faa18
+			defaultHierarchy: LocalDateTable_cb9d2002-bda8-4dbe-b6b0-4acbad2edee6.'Date Hierarchy'
+
+	column price
+		dataType: decimal
+		lineageTag: 1d9df093-0663-4110-be35-979a6ea9786d
+		summarizeBy: sum
+		sourceColumn: price
+
+		annotation SummarizationSetBy = Automatic
+
+	column freight_value
+		dataType: decimal
+		lineageTag: 486fdda2-2789-4517-87bb-5f1827f86c90
+		summarizeBy: sum
+		sourceColumn: freight_value
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_item_value
+		dataType: decimal
+		lineageTag: 92747005-c3a2-4af9-8e3e-12ccba5805f2
+		summarizeBy: sum
+		sourceColumn: total_item_value
+
+		annotation SummarizationSetBy = Automatic
+
+	column freight_to_price_ratio
+		dataType: double
+		lineageTag: a5e91ad3-1f7e-4190-8cec-4d250f6b1724
+		summarizeBy: sum
+		sourceColumn: freight_to_price_ratio
+
+		annotation SummarizationSetBy = Automatic
+
+	partition vw_fact_order_items = m
+		mode: import
+		source =
+				let
+				 Raw = Csv.Document(File.Contents("C:\Users\user\Ecommerce_Data_Quality_Analytics\data\powerbi_views\vw_fact_order_items.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				 Headers = Table.PromoteHeaders(Raw, [PromoteAllScalars=true]),
+				 Clean = Table.ReplaceValue(Headers,"",null,Replacer.ReplaceValue,Table.ColumnNames(Headers)),
+				 Typed = Table.TransformColumnTypes(Clean, {{"order_id", type text}, {"order_item_id", Int64.Type}, {"product_id", type text}, {"seller_id", type text}, {"shipping_limit_date", type datetime}, {"price", Currency.Type}, {"freight_value", Currency.Type}, {"total_item_value", Currency.Type}, {"freight_to_price_ratio", type number}}, "en-US")
+				in Typed
+

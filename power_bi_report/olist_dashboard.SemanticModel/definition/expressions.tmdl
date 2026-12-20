@@ -1,0 +1,24 @@
+expression 'Errors in vw_fact_orders' =
+		let
+		Source = vw_fact_orders,
+		  #"Detected Type Mismatches" = let
+		    tableWithOnlyPrimitiveTypes = Table.SelectColumns(Source, Table.ColumnsOfType(Source, {type nullable number, type nullable text, type nullable logical, type nullable date, type nullable datetime, type nullable datetimezone, type nullable time, type nullable duration})),
+		    recordTypeFields = Type.RecordFields(Type.TableRow(Value.Type(tableWithOnlyPrimitiveTypes))),
+		    fieldNames = Record.FieldNames(recordTypeFields),
+		    fieldTypes = List.Transform(Record.ToList(recordTypeFields), each [Type]),
+		    pairs = List.Transform(List.Positions(fieldNames), (i) => {fieldNames{i}, (v) => if v = null or Value.Is(v, fieldTypes{i}) then v else error [Message = "The type of the value does not match the type of the column.", Detail = v], fieldTypes{i}})
+		in
+		    Table.TransformColumns(Source, pairs),
+		  #"Added Index" = Table.AddIndexColumn(#"Detected Type Mismatches", "Row Number" ,1),
+		  #"Kept Errors" = Table.SelectRowsWithErrors(#"Added Index", {"order_id", "customer_id", "order_status", "order_purchase_timestamp", "order_purchase_date", "order_month", "order_approved_at", "order_delivered_carrier_date", "order_delivered_customer_date", "order_estimated_delivery_date", "actual_delivery_days", "delivery_delay_days", "is_late_delivery", "expected_total", "paid_total", "variance", "flag_missing_delivery_date", "flag_invalid_chronology", "flag_payment_mismatch", "flag_incomplete_month", "review_score", "is_one_star_review"}),
+		  #"Reordered Columns" = Table.ReorderColumns(#"Kept Errors", {"Row Number", "order_id", "customer_id", "order_status", "order_purchase_timestamp", "order_purchase_date", "order_month", "order_approved_at", "order_delivered_carrier_date", "order_delivered_customer_date", "order_estimated_delivery_date", "actual_delivery_days", "delivery_delay_days", "is_late_delivery", "expected_total", "paid_total", "variance", "flag_missing_delivery_date", "flag_invalid_chronology", "flag_payment_mismatch", "flag_incomplete_month", "review_score", "is_one_star_review"}),
+		    #"Changed Type" = Table.TransformColumnTypes(#"Reordered Columns",{{"Row Number", Int64.Type}, {"order_month", type date}, {"flag_missing_delivery_date", type date}})
+		in
+		  #"Changed Type"
+	lineageTag: 25681938-d010-4ce4-b754-b42162ba8c7b
+	queryGroup: 'Query Errors - 12/20/2026 12:18:15 PM'
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

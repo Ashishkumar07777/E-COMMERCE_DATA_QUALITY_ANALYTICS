@@ -1,0 +1,59 @@
+relationship 80b536e5-cfd5-4382-bc66-ee76c73690f9
+	fromColumn: vw_fact_orders.customer_id
+	toColumn: vw_dim_customers.customer_id
+
+relationship f11daaa9-ccf4-4903-b8bb-161e5ab545c1
+	fromColumn: vw_fact_orders.order_purchase_date
+	toColumn: dim_date.Date
+
+relationship b5b3fd07-d57e-4498-9d1f-a9679688f559
+	fromColumn: vw_fact_order_items.order_id
+	toColumn: vw_fact_orders.order_id
+
+relationship 1c4d8243-93b5-45dd-802e-2f43ea640e19
+	fromColumn: vw_fact_payments.order_id
+	toColumn: vw_fact_orders.order_id
+
+relationship 8422e1c1-acf7-40eb-8415-12b97745f0b8
+	fromColumn: vw_fact_order_items.product_id
+	toColumn: vw_dim_products.product_id
+
+relationship 2bf5d23a-3a0d-42b4-8e06-a1b20b059562
+	fromColumn: vw_fact_order_items.seller_id
+	toColumn: vw_dim_sellers.seller_id
+
+relationship 55b6bfae-cd7b-4cad-b7e4-30425a7e84e5
+	joinOnDateBehavior: datePartOnly
+	fromColumn: vw_fact_orders.order_purchase_timestamp
+	toColumn: LocalDateTable_041b50cb-2f37-407f-9182-d95ff3f4c135.Date
+
+relationship 2e861150-93d5-441e-8e4c-07f99ba74fa5
+	joinOnDateBehavior: datePartOnly
+	fromColumn: vw_fact_orders.order_approved_at
+	toColumn: LocalDateTable_ec5a2e9c-a7b0-411b-8eee-74eab38440e3.Date
+
+relationship df98203a-7b5b-4330-a8a1-0cae1d0d4352
+	joinOnDateBehavior: datePartOnly
+	fromColumn: vw_fact_orders.order_delivered_carrier_date
+	toColumn: LocalDateTable_1affb0bd-26fd-421d-a962-63c473dfa503.Date
+
+relationship 31c20e70-89d2-481d-8322-1fe340e4c720
+	joinOnDateBehavior: datePartOnly
+	fromColumn: vw_fact_orders.order_delivered_customer_date
+	toColumn: LocalDateTable_b84dfebc-e69e-4fcd-ae7c-d2c8276e8f32.Date
+
+relationship 654f4200-6be9-499b-ad0b-751e51663b83
+	joinOnDateBehavior: datePartOnly
+	fromColumn: vw_fact_orders.order_estimated_delivery_date
+	toColumn: LocalDateTable_4e13528b-e4ab-4807-947a-be5ca6fdaf63.Date
+
+relationship 361ca43d-f5d9-4883-a360-ef43d17efe99
+	joinOnDateBehavior: datePartOnly
+	fromColumn: vw_fact_orders.flag_missing_delivery_date
+	toColumn: LocalDateTable_bc8c860d-bfa8-4367-b1fb-b01448c566bf.Date
+
+relationship b7549487-a5a9-4250-bd24-40f40e1faa18
+	joinOnDateBehavior: datePartOnly
+	fromColumn: vw_fact_order_items.shipping_limit_date
+	toColumn: LocalDateTable_cb9d2002-bda8-4dbe-b6b0-4acbad2edee6.Date
+

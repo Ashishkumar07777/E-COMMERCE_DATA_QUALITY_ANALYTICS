@@ -1,0 +1,45 @@
+table vw_fact_payments
+	lineageTag: 2be7db06-9229-4b72-aa13-0a62094126c1
+
+	column order_id
+		dataType: string
+		isHidden
+		lineageTag: 5d76a84e-0684-4e8e-94fb-37c1a44b6350
+		summarizeBy: none
+		sourceColumn: order_id
+
+	column payment_sequential
+		dataType: int64
+		isHidden
+		lineageTag: 1d641cbb-bc68-41c6-9bbc-d6299ceb13ea
+		summarizeBy: none
+		sourceColumn: payment_sequential
+
+	column payment_type
+		dataType: string
+		lineageTag: 36303e39-c843-4f77-81b3-abd0988ac3c0
+		summarizeBy: none
+		sourceColumn: payment_type
+
+	column payment_installments
+		dataType: int64
+		lineageTag: 0543791c-320b-4f87-a3fe-1f162957b994
+		summarizeBy: none
+		sourceColumn: payment_installments
+
+	column payment_value
+		dataType: decimal
+		lineageTag: cc5a82e3-a0c6-4a5e-b18a-f5957624df5d
+		summarizeBy: none
+		sourceColumn: payment_value
+
+	partition vw_fact_payments = m
+		mode: import
+		source =
+				let
+				 Raw = Csv.Document(File.Contents("C:\Users\user\Ecommerce_Data_Quality_Analytics\data\powerbi_views\vw_fact_payments.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				 Headers = Table.PromoteHeaders(Raw, [PromoteAllScalars=true]),
+				 Clean = Table.ReplaceValue(Headers,"",null,Replacer.ReplaceValue,Table.ColumnNames(Headers)),
+				 Typed = Table.TransformColumnTypes(Clean, {{"order_id", type text}, {"payment_sequential", Int64.Type}, {"payment_type", type text}, {"payment_installments", Int64.Type}, {"payment_value", Currency.Type}}, "en-US")
+				in Typed
+

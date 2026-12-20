@@ -1,0 +1,63 @@
+table vw_dim_customers
+	lineageTag: 55793aef-6742-4d05-b4b1-69e90ebda6f4
+
+	column customer_id
+		dataType: string
+		isHidden
+		lineageTag: 55432843-2db9-4cbe-8d36-205409d451fc
+		summarizeBy: none
+		sourceColumn: customer_id
+
+	column customer_unique_id
+		dataType: string
+		isHidden
+		lineageTag: 981f714b-0965-4195-b1e9-4a6813798cec
+		summarizeBy: none
+		sourceColumn: customer_unique_id
+
+	column customer_zip_code_prefix
+		dataType: string
+		lineageTag: 654737a9-e96c-4203-b4aa-4cb8e2cbb235
+		summarizeBy: none
+		sourceColumn: customer_zip_code_prefix
+
+	column customer_city
+		dataType: string
+		lineageTag: a7e917e8-33c5-403c-8355-be5c971bf8ba
+		summarizeBy: none
+		sourceColumn: customer_city
+
+	column customer_state
+		dataType: string
+		lineageTag: 3cbdc6b1-2315-4ef5-9e1e-ed0076826de8
+		summarizeBy: none
+		sourceColumn: customer_state
+
+	column geolocation_lat
+		dataType: double
+		lineageTag: 26597a25-720d-4ab0-8deb-535b7362acf3
+		summarizeBy: none
+		sourceColumn: geolocation_lat
+
+	column geolocation_lng
+		dataType: double
+		lineageTag: 676665a2-6428-4f7f-b4f0-78ccf7238f64
+		summarizeBy: none
+		sourceColumn: geolocation_lng
+
+	column 'State Brazil' = [customer_state] & ", Brazil"
+		dataType: string
+		lineageTag: 09f4d792-92cc-4ebb-90ef-0149d150344f
+		dataCategory: Place
+		summarizeBy: none
+
+	partition vw_dim_customers = m
+		mode: import
+		source =
+				let
+				 Raw = Csv.Document(File.Contents("C:\Users\user\Ecommerce_Data_Quality_Analytics\data\powerbi_views\vw_dim_customers.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				 Headers = Table.PromoteHeaders(Raw, [PromoteAllScalars=true]),
+				 Clean = Table.ReplaceValue(Headers,"",null,Replacer.ReplaceValue,Table.ColumnNames(Headers)),
+				 Typed = Table.TransformColumnTypes(Clean, {{"customer_id", type text}, {"customer_unique_id", type text}, {"customer_zip_code_prefix", type text}, {"customer_city", type text}, {"customer_state", type text}, {"geolocation_lat", type number}, {"geolocation_lng", type number}}, "en-US")
+				in Typed
+

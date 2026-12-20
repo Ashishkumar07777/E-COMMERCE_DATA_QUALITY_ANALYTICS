@@ -1,0 +1,178 @@
+table _Measures
+	lineageTag: 22b05e51-bf70-4ed4-9ed8-311bbd019a0e
+
+	measure 'Item Revenue' = CALCULATE(SUM(vw_fact_order_items[price]), KEEPFILTERS(vw_fact_orders[order_status]="delivered"))
+		formatString: "R$" #,##0.00
+		displayFolder: Core Sales
+		lineageTag: c2d84fd3-779e-4533-b1d1-8f50cd31a352
+
+	measure 'Total Freight' = CALCULATE(SUM(vw_fact_order_items[freight_value]), KEEPFILTERS(vw_fact_orders[order_status]="delivered"))
+		formatString: "R$" #,##0.00
+		displayFolder: Core Sales
+		lineageTag: 3e3ab223-70e0-496a-b1f6-e41080a8f02d
+
+	measure 'Total GMV' = [Item Revenue]+[Total Freight]
+		formatString: "R$" #,##0.00
+		displayFolder: Core Sales
+		lineageTag: e94b23ec-86ac-4ce6-9175-f5ee389271ed
+
+	measure 'Freight % of Price' = DIVIDE([Total Freight],[Item Revenue])
+		formatString: 0.00%
+		displayFolder: Core Sales
+		lineageTag: fbcd35dd-0273-4cc3-91b7-e698b9dd0403
+
+	measure 'All Orders' = COUNTROWS(vw_fact_orders)
+		formatString: #,##0
+		displayFolder: Core Sales
+		lineageTag: c6b204d7-f855-4d8d-998d-97ac078e07f5
+
+	measure 'Delivered Orders' = CALCULATE([All Orders], KEEPFILTERS(vw_fact_orders[order_status]="delivered"))
+		formatString: #,##0
+		displayFolder: Core Sales
+		lineageTag: 7aac4cf6-ff52-4f98-aea6-c225c1e7a96c
+
+	measure 'Average Order Value' = DIVIDE([Total GMV],[Delivered Orders])
+		formatString: "R$" #,##0.00
+		displayFolder: Core Sales
+		lineageTag: dfea61a4-55fc-446b-9b99-df39258c9787
+
+	measure 'Delivered Payments' = CALCULATE(SUM(vw_fact_payments[payment_value]), KEEPFILTERS(vw_fact_orders[order_status]="delivered"))
+		formatString: "R$" #,##0.00
+		displayFolder: Core Sales
+		lineageTag: 3b00eee3-df3a-4588-b3f7-9bf593d728df
+
+	measure 'Items Sold' = CALCULATE(COUNTROWS(vw_fact_order_items), KEEPFILTERS(vw_fact_orders[order_status]="delivered"))
+		formatString: #,##0
+		displayFolder: Core Sales
+		lineageTag: 177fc66e-32ff-4205-a6e8-b65c7f8542b4
+
+	measure 'Avg Item Price' = DIVIDE([Item Revenue],[Items Sold])
+		formatString: "R$" #,##0.00
+		displayFolder: Core Sales
+		lineageTag: a1cf3771-f26e-4827-9ed5-1bcae4e5dd57
+
+	measure 'Category Top 10' = VAR topcats=TOPN(10,ALLSELECTED(vw_dim_products[category_english]),[Item Revenue],DESC,vw_dim_products[category_english],ASC) RETURN CALCULATE([Item Revenue],KEEPFILTERS(topcats))
+		formatString: "R$" #,##0.00
+		displayFolder: Core Sales
+		lineageTag: e274d40e-4130-4bf3-bfc5-633b6b579b03
+
+	measure 'Seller Rank' = IF(ISINSCOPE(vw_dim_sellers[seller_id]) && NOT ISBLANK([Item Revenue]),RANKX(ALLSELECTED(vw_dim_sellers[seller_id]),[Item Revenue],,DESC,Skip))
+		formatString: #,##0
+		displayFolder: Core Sales
+		lineageTag: eb61845b-70a9-4b13-8b2e-6db2e90130b3
+
+	measure 'Cumulative Share' = VAR v=[Item Revenue] VAR pool=ALLSELECTED(vw_dim_sellers[seller_id]) RETURN IF(NOT ISBLANK(v),DIVIDE(CALCULATE([Item Revenue],FILTER(pool,[Item Revenue]>=v)),CALCULATE([Item Revenue],pool)))
+		formatString: 0.00%
+		displayFolder: Core Sales
+		lineageTag: bd846927-0f61-4172-93a1-b9f380898643
+
+	measure 'GMV Prior Month' = VAR e=MAX(dim_date[Date]) RETURN CALCULATE([Total GMV],FILTER(ALL(dim_date),dim_date[Date]>EOMONTH(e,-2) && dim_date[Date]<=EOMONTH(e,-1)))
+		formatString: "R$" #,##0.00
+		displayFolder: Time Intelligence
+		lineageTag: a900cb9d-dbe6-4b83-9154-9e6d702d9874
+
+	measure 'Rolling 3M GMV' = VAR e=MAX(dim_date[Date]) RETURN CALCULATE([Total GMV],FILTER(ALL(dim_date),dim_date[Date]>EOMONTH(e,-3) && dim_date[Date]<=EOMONTH(e,0)))
+		formatString: "R$" #,##0.00
+		displayFolder: Time Intelligence
+		lineageTag: c87cff69-fe9e-452e-adc8-acf7cbc21c28
+
+	measure 'MoM GMV Growth %' = VAR p=[GMV Prior Month] RETURN IF(HASONEVALUE(dim_date[Year Month]) && NOT ISBLANK([Total GMV]),DIVIDE([Total GMV]-p,p))
+		formatString: 0.00%
+		displayFolder: Time Intelligence
+		lineageTag: 88a952f8-177f-437c-82a0-88dc6a442682
+
+	measure 'Partial Month Orders' = CALCULATE([All Orders],vw_fact_orders[flag_incomplete_month]=1)
+		formatString: #,##0
+		displayFolder: Time Intelligence
+		lineageTag: 8e03cd4f-38da-49da-9550-1d2c772df505
+
+	measure 'Black Friday Month' = IF(SELECTEDVALUE(dim_date[Month Key])=201711,[Total GMV])
+		formatString: "R$" #,##0.00
+		displayFolder: Time Intelligence
+		lineageTag: 56751292-d39f-4f03-bebe-ba65a769abcb
+
+	measure 'Unique Customers' = VAR buyers=CALCULATETABLE(SUMMARIZE(vw_fact_orders,vw_dim_customers[customer_unique_id],"N",COUNTROWS(vw_fact_orders)),KEEPFILTERS(vw_fact_orders[order_status]="delivered")) RETURN COUNTROWS(buyers)
+		formatString: #,##0
+		displayFolder: Customer Retention
+		lineageTag: ee556e8a-b471-487f-a875-6802ecc43840
+
+	measure 'Repeat Customers' = VAR buyers=CALCULATETABLE(SUMMARIZE(vw_fact_orders,vw_dim_customers[customer_unique_id],"N",COUNTROWS(vw_fact_orders)),KEEPFILTERS(vw_fact_orders[order_status]="delivered")) RETURN COALESCE(COUNTROWS(FILTER(buyers,[N]>=2)),0)
+		formatString: #,##0
+		displayFolder: Customer Retention
+		lineageTag: df081860-df74-48ac-a1df-16d69f956317
+
+	measure 'Repeat Purchase Rate %' = DIVIDE([Repeat Customers],[Unique Customers])
+		formatString: 0.00%
+		displayFolder: Customer Retention
+		lineageTag: a676d259-1cde-4ae8-92f7-b97f87b1afb2
+
+	measure 'Dated Deliveries' = COUNT(vw_fact_orders[Calendar Delay])
+		formatString: #,##0
+		displayFolder: Logistics & Reviews
+		lineageTag: 57b31d88-86cf-415c-ad41-aff1795e82f0
+
+	measure 'On-Time Delivery %' = DIVIDE(CALCULATE([Dated Deliveries],KEEPFILTERS(vw_fact_orders[Calendar Delay]<=0)),[Dated Deliveries])
+		formatString: 0.00%
+		displayFolder: Logistics & Reviews
+		lineageTag: de65f28a-a0e2-4bb9-a7b1-903788abc32d
+
+	measure 'Source On-Time %' = DIVIDE(CALCULATE([Dated Deliveries],KEEPFILTERS(vw_fact_orders[is_late_delivery]=0)),[Dated Deliveries])
+		formatString: 0.00%
+		displayFolder: Logistics & Reviews
+		lineageTag: b31a569d-b24e-4719-bcf6-6517793e0136
+
+	measure 'Avg Delivery Days' = CALCULATE(AVERAGE(vw_fact_orders[actual_delivery_days]),KEEPFILTERS(vw_fact_orders[order_status]="delivered"),vw_fact_orders[flag_missing_delivery_date]=0)
+		formatString: 0.00
+		displayFolder: Logistics & Reviews
+		lineageTag: 36cc1427-4b4d-425a-a0f5-1e6d41ac8520
+
+	measure 'Avg Delay Days (Late Orders)' = CALCULATE(AVERAGE(vw_fact_orders[Calendar Delay]),KEEPFILTERS(vw_fact_orders[Calendar Delay]>0))
+		formatString: 0.00
+		displayFolder: Logistics & Reviews
+		lineageTag: bb395301-47ad-4575-8d83-d8c9e6a33985
+
+	measure 'Avg Review Score' = CALCULATE(AVERAGE(vw_fact_orders[review_score]), KEEPFILTERS(vw_fact_orders[order_status]="delivered"))
+		formatString: 0.00
+		displayFolder: Logistics & Reviews
+		lineageTag: af596520-9bb1-4837-b570-589d9b542a1d
+
+	measure 'Reviewed Orders' = CALCULATE(COUNT(vw_fact_orders[review_score]), KEEPFILTERS(vw_fact_orders[order_status]="delivered"))
+		formatString: #,##0
+		displayFolder: Logistics & Reviews
+		lineageTag: 20aea7be-abd7-4e2c-9806-91f41ffb5d6d
+
+	measure 'One-Star Review Rate %' = DIVIDE(CALCULATE([Reviewed Orders],KEEPFILTERS(vw_fact_orders[review_score]=1)),[Reviewed Orders])
+		formatString: 0.00%
+		displayFolder: Logistics & Reviews
+		lineageTag: 76c04cec-dcc9-466e-a939-3a4c2ab2b4fd
+
+	measure 'Flagged Anomaly Orders' = CALCULATE([All Orders],KEEPFILTERS(vw_fact_orders[flag_payment_mismatch]=1 || vw_fact_orders[flag_invalid_chronology]=1 || vw_fact_orders[flag_missing_delivery_date]=1))
+		formatString: #,##0
+		displayFolder: Data Quality & Anomalies
+		lineageTag: 1866bd9c-1076-444a-b117-7ebcf2a4e017
+
+	measure 'Payment Mismatch Orders' = CALCULATE([All Orders],KEEPFILTERS(vw_fact_orders[flag_payment_mismatch]=1))
+		formatString: #,##0
+		displayFolder: Data Quality & Anomalies
+		lineageTag: 545fb061-b3bd-45c5-8b39-f100d8eac8e1
+
+	measure 'Missing Delivery Timestamp Orders' = CALCULATE([All Orders],KEEPFILTERS(vw_fact_orders[flag_missing_delivery_date]=1))
+		formatString: #,##0
+		displayFolder: Data Quality & Anomalies
+		lineageTag: 072b6965-989c-47cc-87f4-e72466a53e2b
+
+	measure 'Invalid Chronology' = CALCULATE([All Orders],KEEPFILTERS(vw_fact_orders[flag_invalid_chronology]=1))
+		formatString: #,##0
+		displayFolder: Data Quality & Anomalies
+		lineageTag: 1fe26f4d-f952-439e-bcb7-0922b721cc39
+
+	column Seed
+		dataType: int64
+		isHidden
+		lineageTag: a04f8e42-9cee-4543-9a13-7a0477dc498a
+		sourceColumn: Seed
+
+	partition _Measures = m
+		mode: import
+		source = #table(type table [Seed=Int64.Type],{{1}})
+

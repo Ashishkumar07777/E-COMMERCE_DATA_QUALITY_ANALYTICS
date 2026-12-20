@@ -1,0 +1,12 @@
+Issue,Table,Affected_Rows,Details
+Geolocation Many-to-One Fan-out,geolocation,981148,Multiple lat/lng rows per zip prefix; direct join inflates revenue.
+Duplicate review_id,order_reviews,814,Same review_id linked to multiple orders.
+Multiple reviews per order,order_reviews,547,Orders with >1 review record.
+Untranslated categories,products,13,"Categories missing from translation table: {'portateis_cozinha_e_preparadores_de_alimentos', 'pc_gamer'}"
+Delivered order missing delivery date,orders,8,Status='delivered' but timestamp is NULL.
+Orders with 0 items,orders,775,Order exists in orders but not in order_items.
+Orders with 0 payments,orders,1,Order exists in orders but not in order_payments.
+Item vs Payment mismatch (> R$1.00),order_items / order_payments,1022,Difference between sum(price+freight) and sum(payment_value).
+Zero/Negative item price,order_items,0,price <= 0
+Negative freight value,order_items,0,freight_value < 0
+Zero/Negative product weight,products,4,product_weight_g <= 0
